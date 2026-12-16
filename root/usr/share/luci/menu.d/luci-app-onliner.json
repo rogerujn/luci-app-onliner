@@ -1,0 +1,14 @@
+{
+	"admin/status/onliner/speed": {
+		"title": "Speed",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "onliner/speed"
+		},
+		"depends": {
+			"acl": [ "luci-app-onliner" ],
+			"uci": { "onliner": true }
+		}
+	}
+}

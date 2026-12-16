@@ -6,7 +6,7 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=LuCI support arp online
-LUCI_DEPENDS:= 
+LUCI_DEPENDS:=+luci-base +luci-compat +luci-app-nlbwmon
 LUCI_PKGARCH:=all
 PKG_NAME:=luci-app-onliner
 PKG_VERSION:=1.1
@@ -15,6 +15,8 @@ PKG_RELEASE:=5
 define Package/luci-app-onliner/install
     $(INSTALL_DIR) $(1)/usr/lib/lua/luci
 	cp -pR ./luasrc/* $(1)/usr/lib/lua/luci
+	$(INSTALL_DIR) $(1)/www
+	cp -pR ./htdocs/* $(1)/www/
 	$(INSTALL_DIR) $(1)/
 	cp -pR ./root/* $(1)/
 endef

@@ -1,0 +1,26 @@
+{
+	"luci-app-onliner": {
+		"description": "Grant access to luci-app-onliner",
+		"read": {
+			"cgi-io": [ "exec" ],
+			"file": {
+				"/usr/libexec/nlbwmon-action download *": [ "exec" ],
+				"/usr/libexec/nlbwmon-action periods": [ "exec" ]
+			},
+			"ubus": {
+				"file": [ "read" ],
+				"luci-rpc": [ "getHostHints" ],
+				"network.rrdns": [ "lookup" ]
+			},
+			"uci": [ "onliner" ]
+		},
+		"write": {
+			"file": {
+				"/usr/libexec/nlbwmon-action commit": [ "exec" ]
+			},
+			"ubus": {
+				"file": [ "write" ]
+			}
+		}
+	}
+}
