@@ -182,6 +182,18 @@
 
 ]] -%>
 
+<%
+local host_aliases = { }
+local uci_ok, uci_mod = pcall(require, "luci.model.uci")
+if uci_ok and uci_mod then
+	uci_mod.cursor():foreach("onliner", "alias", function(s)
+		if s.mac and s.name and #s.mac > 0 and #s.name > 0 then
+			host_aliases[string.upper((s.mac:gsub("%-", ":")))] = s.name
+		end
+	end)
+end
+-%>
+
 <%+header%>
 
 <script type="text/javascript" src="<%=resource%>/cbi.js?v=git-19.338.43082-9e87e69"></script>
@@ -193,7 +205,14 @@ var chartRegistry = {},
 	trafficData = { columns: [], data: [] },
 	hostNames = {},
 	hostInfo = <%=luci.util.serialize_json(luci.sys.net.host_hints())%>,
+	hostAliases = <%=luci.util.serialize_json(host_aliases)%>,
 	ouiData = [];
+
+for (var aliasMac in hostAliases) {
+	if (!hostInfo[aliasMac])
+		hostInfo[aliasMac] = {};
+	hostInfo[aliasMac].name = hostAliases[aliasMac];
+}
 
 
 function off(elem)

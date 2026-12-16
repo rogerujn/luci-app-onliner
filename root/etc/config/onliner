@@ -1,0 +1,5 @@
+# Custom display names for luci-app-onliner (config/onliner)
+#
+# config alias
+# 	option mac 'aa:bb:cc:dd:ee:ff'
+# 	option name 'Living Room TV'
